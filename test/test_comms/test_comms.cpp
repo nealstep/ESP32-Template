@@ -43,6 +43,17 @@ auto test_ni() -> void {
     TEST_ASSERT_EQUAL(true, ret);
 }
 
+auto test_emit_local() -> void {
+    TEST_MESSAGE("test output emit");
+    auto ret = bool{false};
+
+    // NOLINTNEXTLINE(misc-const-correctness)
+    OutputCapture capture;
+    emit_local(test_s);
+    ret = scan_line(capture, test_s);
+    TEST_ASSERT_EQUAL(true, ret);
+}
+
 auto test_emit() -> void {
     TEST_MESSAGE("test output emit");
     auto ret = bool{false};
@@ -60,6 +71,7 @@ auto test_comms() -> void {
 
     RUN_TEST(test_debug);
     RUN_TEST(test_ni);
+    RUN_TEST(test_emit_local);
     RUN_TEST(test_emit);
 
     UNITY_END();

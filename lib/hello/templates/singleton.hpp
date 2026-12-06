@@ -28,7 +28,9 @@ class Singleton {
         auto operator=(Singleton&&) -> Singleton& = delete;
 
         static auto get() -> T& {
+            // LCOV_EXCL_BR_START
             static T instance;
+            // LCOV_EXCL_BR_STOP
             return instance;
         }
 };
