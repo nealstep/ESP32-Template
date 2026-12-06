@@ -49,7 +49,7 @@ def write_version_header(version, firmware, now):
         raise RuntimeError("Failed to get current frame")
     script_path = getframeinfo(cf).filename
     lib_dir = dirname(realpath(script_path))
-    header_path = join(lib_dir, "lib", "relayer", "base", "version.h")
+    header_path = join(lib_dir, "lib", "version", "version.h")
     with open(header_path, "w") as f:
         f.write("#pragma once\n\n")
         f.write(f'#define {TAG}_GIT_VERSION "{version}"\n')

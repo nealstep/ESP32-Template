@@ -18,7 +18,7 @@ def relax_flags(env, node):
         )
     if "unity" in path or "/test/" in path:
         bad_flags += ("missing-declarations", "-Wundef")
-    if ".pio/libdeps/" in path or "/Framework" in path:
+    if ".pio/libdeps/" in path or "/framework" in path:
         bad_flags += (
             "missing-declarations",
             "-Wundef",

@@ -8,22 +8,33 @@
 #endif  // !ARDUINO_ARCH_ESP32
 #include "m5_inc.hpp"
 #else  // !ARDUINO
+#include <cstdlib>
 #include <iostream>
+
 #include "native/n_utils.hpp"
 #endif  // ARDUINO !ARDUINO
 
+#include "comms/comm.hpp"
+#include "format.hpp"
 #include "static/constants.hpp"
+#include "utils/utils.hpp"
+#include "version.h"
 
 void hello_setup() {
 #ifdef QEMU
     delay(Delays::medium);
 #endif  // QEMU
 
-#ifdef ARDUINO
-    Serial.begin(115200);
-#endif  // ARDUINO
     // startup message
-    delay(Delays::tiny);
+    (void)Comm::get().init();
+    (void)emit(Names::starting, true);
+    (void)emit(format(Formats::data, Names::git_version, E32M_GIT_VERSION),
+               true);
+    (void)emit(
+        format(Formats::data, Names::firmware_version, E32M_FIRMWARE_VERSION),
+        true);
+    (void)emit(format(Formats::data, Names::build_time, E32M_DATETIME_VERSION),
+               true);
 
     // do m5 config setup
 #ifdef IS_M5
@@ -31,6 +42,8 @@ void hello_setup() {
     auto cfg = M5.config();
     M5.begin(cfg);
 #endif  // IS_M5
+
+    (void)Comm::get().emit(Names::started, true);
 }
 
 void hello_loop() {
@@ -55,9 +68,5 @@ void hello_loop() {
     die(Names::unit_testing);
 #endif
 
-    #ifdef ARDUINO
-    Serial.println(Names::looped);
-    #else  // !ARDUINO
-    std::cout << Names::looped << std::endl;
-    #endif  // ARDUINO !ARDUINO
+    (void)Comm::get().emit(Names::looped, true);
 }

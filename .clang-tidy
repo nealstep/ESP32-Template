@@ -1,0 +1,17 @@
+---
+# -* disables all default checks so we start with a clean slate
+Checks: >
+  *,
+  -llvm-*,
+  -llvmlibc-*,
+  -altera-*,
+  -fuchsia-*,
+  -google-*,
+  -zircon-*,
+  -abseil-*,
+
+# Treat these specific memory violations as fatal errors
+WarningsAsErrors: >
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-no-malloc,
+  bugprone-memory-leak
